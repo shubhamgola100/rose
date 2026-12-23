@@ -4405,5 +4405,20 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
   </head>
   <body>
     <div id="root"></div>
+    <audio id="flower-music" src="./music.mp3" autoplay loop preload="auto"></audio>
+    <script>
+      const flowerMusic = document.getElementById("flower-music");
+      flowerMusic.volume = 0.6;
+
+      function startFlowerMusic() {
+        flowerMusic.play().catch(function (error) {
+          console.warn("Flower music will start after the first interaction.", error);
+        });
+      }
+
+      startFlowerMusic();
+      document.addEventListener("pointerdown", startFlowerMusic, { once: true });
+      document.addEventListener("keydown", startFlowerMusic, { once: true });
+    </script>
   </body>
 </html>
